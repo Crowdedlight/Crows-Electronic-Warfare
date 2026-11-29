@@ -1,3 +1,3 @@
 #define MAJOR 2
-#define MINOR 7
-#define PATCH 1
+#define MINOR 8
+#define PATCH 0
