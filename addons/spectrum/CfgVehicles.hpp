@@ -18,5 +18,11 @@ class CfgVehicles {
 	class crowsew_ctrack_effect_3km : crowsew_ctrack_effect {
 		range = 3000;
 	};
+	class crowsew_ctrack_effect_6km : crowsew_ctrack_effect {
+		range = 6000;
+	};
+	class crowsew_ctrack_effect_9km : crowsew_ctrack_effect {
+		range = 9000;
+	};
 };
 

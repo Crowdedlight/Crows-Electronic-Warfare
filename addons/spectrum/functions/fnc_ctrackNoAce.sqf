@@ -7,6 +7,14 @@ Parameters: _unit
 Return: none
 
 *///////////////////////////////////////////////
+// devices that can be used without ACE: item, range, suffix for the attach actions
+// non-ace is hardcoded to 5km for the 3km device for now
+private _devices = [
+	["crowsew_ctrack", 5000, ""],
+	["crowsew_ctrack_6km", 6000, " (6km)"],
+	["crowsew_ctrack_9km", 9000, " (9km)"]
+];
+
 // GUI selection 
 GVAR(ctrackAskFreqOnConfirmNoAce) =
 {
@@ -16,13 +24,13 @@ GVAR(ctrackAskFreqOnConfirmNoAce) =
 		"_freq"
 	];
 	//Get in params again
-	_in params [["_unit",objNull,[objNull]]];
+	_in params [["_unit",objNull,[objNull]], ["_item","crowsew_ctrack",[""]], ["_range",5000,[0]]];
 
-	// non-ace is hardcoded to 5km for now
 	// broadcast event to all clients and JIP	
-	[QGVAR(addBeacon), [_unit, _freq, 5000, "ctrack"]] call CBA_fnc_serverEvent;
+	[QGVAR(addBeacon), [_unit, _freq, _range, "ctrack"]] call CBA_fnc_serverEvent;
 
-	// save variable on unit 
+	// save variables on unit, the item is given back when it is detached
+	_unit setVariable[QGVAR(ctrack_attached_item), _item, true];
 	_unit setVariable[QGVAR(ctrack_attached_frequency), _freq, true];
 };
 
@@ -44,10 +52,10 @@ GVAR(AskFreqCtrack) = {
 // function to check if ctrack is in inventory
 GVAR(hasCtrackCondition) = {
 	// check for item in inventory
-	params ["_caller"];
+	params ["_caller", "_item"];
 
 	private _unitUniqueItems = uniqueUnitItems [_caller, 0, 2, 2, 0, false];
-	private _ctrackNum = _unitUniqueItems getOrDefault ["crowsew_ctrack", 0];
+	private _ctrackNum = _unitUniqueItems getOrDefault [_item, 0];
 	(_ctrackNum > 0)
 };
 
@@ -72,11 +80,13 @@ GVAR(targetHasBeaconAlreadyCondition) = {
 GVAR(ctrackAttachToSelf) = {
 	params ["_target", "_caller", "_actionId", "_arguments"];
 
+	_arguments params ["_item", "_range"];
+
 	// add beacon to self
-	[_caller] call GVAR(AskFreqCtrack);
+	[_caller, _item, _range] call GVAR(AskFreqCtrack);
 
 	// remove item from _caller
-	_caller removeItem "crowsew_ctrack";
+	_caller removeItem _item;
 };
 GVAR(ctrackAttachToTarget) = {
 	params ["_target", "_caller", "_actionId", "_arguments"];
@@ -84,11 +94,13 @@ GVAR(ctrackAttachToTarget) = {
 	// get vehicle player is pointing at
 	private _target = cursorTarget;
 
+	_arguments params ["_item", "_range"];
+
 	// add beacon
-	[_target] call GVAR(AskFreqCtrack);
+	[_target, _item, _range] call GVAR(AskFreqCtrack);
 
 	// remove item from _caller
-	_caller removeItem "crowsew_ctrack";
+	_caller removeItem _item;
 };
 
 GVAR(ctrackDetachFromSelf) = {
@@ -98,7 +110,7 @@ GVAR(ctrackDetachFromSelf) = {
 	[QGVAR(removeBeacon), [_caller, "ctrack"]] call CBA_fnc_serverEvent;
 
 	// add item back into inventory 
-	_caller addItem "crowsew_ctrack";
+	_caller addItem (_caller getVariable[QGVAR(ctrack_attached_item), "crowsew_ctrack"]);
 
 	// remove local var 
 	_caller setVariable[QGVAR(ctrack_attached_frequency), 0, true];
@@ -113,19 +125,25 @@ GVAR(ctrackDetachFromTarget) = {
 	[QGVAR(removeBeacon), [_target, "ctrack"]] call CBA_fnc_serverEvent;
 
 	// add item back into inventory 
-	_caller addItem "crowsew_ctrack";
+	_caller addItem (_target getVariable[QGVAR(ctrack_attached_item), "crowsew_ctrack"]);
 
 	// remove local var 
 	_target setVariable[QGVAR(ctrack_attached_frequency), 0, true];
 };
 
 // add scroll wheel for "attaching ctrack to target" and "attaching ctrack to self". 
-player addAction [localize "STR_CROWSEW_Spectrum_ctrack_no_ace_attach_self", {_this call GVAR(ctrackAttachToSelf);}, nil, 1, false, true, "", QUOTE(([_this] call GVAR(hasCtrackCondition)) && {!([_this] call GVAR(hasBeaconAlreadyCondition))})];
+{
+	_x params ["_item", "_range", "_suffix"];
+	player addAction [(localize "STR_CROWSEW_Spectrum_ctrack_no_ace_attach_self") + _suffix, {_this call GVAR(ctrackAttachToSelf);}, [_item, _range], 1, false, true, "", format [QUOTE(([ARR_2(_this,'%1')] call GVAR(hasCtrackCondition)) && {!([_this] call GVAR(hasBeaconAlreadyCondition))}), _item]];
+} forEach _devices;
 // add scroll wheel for "detaching ctrack from self"
 player addAction [localize "STR_CROWSEW_Spectrum_ctrack_no_ace_detach_self", {_this call GVAR(ctrackDetachFromSelf);}, nil, 1, false, true, "", QUOTE([_this] call GVAR(hasBeaconAlreadyCondition))];
 
 // add scroll wheel for adding ctrack to vehicles/objects
-player addAction [localize "STR_CROWSEW_Spectrum_ctrack_no_ace_attach_vic", {_this call GVAR(ctrackAttachToTarget);}, nil, 1, false, true, "", QUOTE(([_this] call GVAR(hasCtrackCondition)) && { ([_this] call GVAR(hasVehicleInFrontCondition)) && {!([_this] call GVAR(targetHasBeaconAlreadyCondition))}})];
+{
+	_x params ["_item", "_range", "_suffix"];
+	player addAction [(localize "STR_CROWSEW_Spectrum_ctrack_no_ace_attach_vic") + _suffix, {_this call GVAR(ctrackAttachToTarget);}, [_item, _range], 1, false, true, "", format [QUOTE(([ARR_2(_this,'%1')] call GVAR(hasCtrackCondition)) && { ([_this] call GVAR(hasVehicleInFrontCondition)) && {!([_this] call GVAR(targetHasBeaconAlreadyCondition))}}), _item]];
+} forEach _devices;
 // add scroll wheel for detaching ctrack to vehicles/objects
 player addAction [localize "STR_CROWSEW_Spectrum_ctrack_no_ace_detach_vic", {_this call GVAR(ctrackDetachFromTarget);}, nil, 1, false, true, "", QUOTE(([_this] call GVAR(hasVehicleInFrontCondition)) && {([_this] call GVAR(targetHasBeaconAlreadyCondition))})];
 
