@@ -47,20 +47,20 @@
             <Chinesesimp>C-TRACK (9km)</Chinesesimp>
         </Key>
         <Key ID="STR_CROWSEW_Spectrum_ctrack_no_ace_attach_self">
-            <English>&lt;t color=""#7fd7f5""&gt;Attach Ctrack to self</English>
-            <Chinesesimp>&lt;t color=""#7fd7f5""&gt;将 Ctrack 附着在自身上</Chinesesimp>
+            <English>&lt;t color='#7fd7f5'&gt;Attach Ctrack to self</English>
+            <Chinesesimp>&lt;t color='#7fd7f5'&gt;将 Ctrack 附着在自身上</Chinesesimp>
         </Key>
         <Key ID="STR_CROWSEW_Spectrum_ctrack_no_ace_attach_vic">
-            <English>&lt;t color=""#30f0a9""&gt;Attach Ctrack to Vehicle</English>
-            <Chinesesimp>&lt;t color=""#30f0a9""&gt;将 Ctrack 附着在车辆上</Chinesesimp>
+            <English>&lt;t color='#30f0a9'&gt;Attach Ctrack to Vehicle</English>
+            <Chinesesimp>&lt;t color='#30f0a9'&gt;将 Ctrack 附着在车辆上</Chinesesimp>
         </Key>
         <Key ID="STR_CROWSEW_Spectrum_ctrack_no_ace_detach_self">
-            <English>&lt;t color=""#7fd7f5""&gt;Detach Ctrack from self</English>
-            <Chinesesimp>&lt;t color=""#7fd7f5""&gt;从自身上移除 Ctrack</Chinesesimp>
+            <English>&lt;t color='#7fd7f5'&gt;Detach Ctrack from self</English>
+            <Chinesesimp>&lt;t color='#7fd7f5'&gt;从自身上移除 Ctrack</Chinesesimp>
         </Key>
         <Key ID="STR_CROWSEW_Spectrum_ctrack_no_ace_detach_vic">
-            <English>&lt;t color=""#30f0a9""&gt;Detach Ctrack from Vehicle</English>
-            <Chinesesimp>&lt;t color=""#30f0a9""&gt;从车辆上移除 Ctrack</Chinesesimp>
+            <English>&lt;t color='#30f0a9'&gt;Detach Ctrack from Vehicle</English>
+            <Chinesesimp>&lt;t color='#30f0a9'&gt;从车辆上移除 Ctrack</Chinesesimp>
         </Key>
         <Key ID="STR_CROWSEW_Spectrum_ctrack_no_ace_freq">
             <English>Frequency for Tracker</English>
