@@ -12,13 +12,13 @@ Return: none
 params ["_attachedObject", "_itemName", "_temporary"];
 
 // only handle my items
-if !(_itemName isKindOf ["crowsew_ctrack", configFile >> "CfgWeapons"]) exitWith {};
+if (_itemName != "crowsew_ctrack") exitWith {};
 
 // get object its attached to
 private _attachedToObj = attachedTo _attachedObject;
 
 // if temporary is false, then its removed by player action and we reset variable
-if (!_temporary) then {
+if (!temporary) then {
 	_attachedObject setVariable[QGVAR(ctrack_attached_frequency), 0];
 	_attachedObject setVariable[QGVAR(ctrack_attached_range), 0];
 };
