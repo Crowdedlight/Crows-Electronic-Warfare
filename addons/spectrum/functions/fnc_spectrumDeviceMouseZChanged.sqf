@@ -13,7 +13,12 @@ Called on event for mouse wheel
 params ["_displayOrControl", "_scroll"];
 
 // only if spectrum display is open with right-click... figure out how to detect if that gui is active
-if (cameraView != "Gunner" || {!GVAR(spectrumCtrlKeyDown) && !GVAR(spectrumShiftKeyDown)}) exitWith {};
+if (cameraView != "Gunner") exitWith {
+	// reset the modifiers while the display is not open, in case a key release was missed (e.g. Steam overlay or alt-tab)
+	GVAR(spectrumShiftKeyDown) = false;
+	GVAR(spectrumCtrlKeyDown) = false;
+};
+if (!GVAR(spectrumCtrlKeyDown) && !GVAR(spectrumShiftKeyDown)) exitWith {};
 
 // systemChat format ["scroll: %1", _scroll];	// debug output
 

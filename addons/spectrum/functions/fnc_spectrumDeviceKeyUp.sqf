@@ -11,12 +11,9 @@ Called on event for key released
 *///////////////////////////////////////////////
 params ["_displayOrControl", "_key", "_shift", "_ctrl", "_alt"];
 
-if (_shift) then {
-	GVAR(spectrumShiftKeyDown) = false;	// set variable that shift key is down, used for zooming functions
-};
-
-if (_ctrl) then {
-	GVAR(spectrumCtrlKeyDown) = false;	// set variable that ctrl key is down, used for zooming functions
-};
+// Releasing the modifier key itself always clears it, whatever _shift/_ctrl report for that event.
+// Releasing any other key corrects the saved state from _shift/_ctrl.
+GVAR(spectrumShiftKeyDown) = _shift && {!(_key in [DIK_LSHIFT, DIK_RSHIFT])};	// used for zooming functions
+GVAR(spectrumCtrlKeyDown) = _ctrl && {!(_key in [DIK_LCONTROL, DIK_RCONTROL])};	// used for zooming functions
 
 false // don't consume the key press event

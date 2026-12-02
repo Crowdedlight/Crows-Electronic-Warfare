@@ -11,6 +11,10 @@ Called on event for mouseDown
 *///////////////////////////////////////////////
 params ["_displayorcontrol", "_button", "_xPos", "_yPos", "_shift", "_ctrl", "_alt"];
 
+// mouse buttons also report the modifiers, use them to correct the state used for zooming, in case a key release was missed
+GVAR(spectrumShiftKeyDown) = _shift;
+GVAR(spectrumCtrlKeyDown) = _ctrl;
+
 // check if left mouse-down (0), right-mouse == 1, middle-mouse == 2
 if (_button in [1,3,4] || !alive player) exitWith {};
 
