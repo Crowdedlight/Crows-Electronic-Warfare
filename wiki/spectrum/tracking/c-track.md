@@ -6,7 +6,7 @@ There are three versions that only differ in the range of their signal:
 
 | Item | Classname | Range with ACE | Range without ACE |
 |---|---|---|---|
-| C-TRACK (3km) | `crowsew_ctrack` | 3 km | 5 km |
+| C-TRACK (3km) | `crowsew_ctrack` | 3 km | 3 km |
 | C-TRACK (6km) | `crowsew_ctrack_6km` | 6 km | 6 km |
 | C-TRACK (9km) | `crowsew_ctrack_9km` | 9 km | 9 km |
 

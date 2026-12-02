@@ -8,9 +8,8 @@ Return: none
 
 *///////////////////////////////////////////////
 // devices that can be used without ACE: item, range, suffix for the attach actions
-// non-ace is hardcoded to 5km for the 3km device for now
 private _devices = [
-	["crowsew_ctrack", 5000, ""],
+	["crowsew_ctrack", 3000, ""],
 	["crowsew_ctrack_6km", 6000, " (6km)"],
 	["crowsew_ctrack_9km", 9000, " (9km)"]
 ];
@@ -24,7 +23,7 @@ GVAR(ctrackAskFreqOnConfirmNoAce) =
 		"_freq"
 	];
 	//Get in params again
-	_in params [["_unit",objNull,[objNull]], ["_item","crowsew_ctrack",[""]], ["_range",5000,[0]]];
+	_in params [["_unit",objNull,[objNull]], ["_item","crowsew_ctrack",[""]], ["_range",3000,[0]]];
 
 	// broadcast event to all clients and JIP	
 	[QGVAR(addBeacon), [_unit, _freq, _range, "ctrack"]] call CBA_fnc_serverEvent;

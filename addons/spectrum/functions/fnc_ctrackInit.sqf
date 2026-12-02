@@ -11,6 +11,9 @@ params [["_unit", objNull]];
 
 if (!local _unit) exitWith {};
 
+// only the range variants (3km/6km/9km) define a range, the base class has none
+if (getNumber (configOf _unit >> "range") <= 0) exitWith {};
+
 // if attached to man, we hide the model as it sits stupidly on the shoulder
 [
 	{
