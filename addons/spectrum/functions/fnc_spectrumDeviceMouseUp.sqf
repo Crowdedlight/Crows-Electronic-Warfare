@@ -11,6 +11,10 @@ Called on event for mouseUp
 *///////////////////////////////////////////////
 params ["_displayorcontrol", "_button", "_xPos", "_yPos", "_shift", "_ctrl", "_alt"];
 
+// mouse buttons also report the modifiers, use them to correct the state used for zooming, in case a key release was missed
+GVAR(spectrumShiftKeyDown) = _shift;
+GVAR(spectrumCtrlKeyDown) = _ctrl;
+
 // check if left mouse-down, also check if unit is dead, as we need it to reset mouseDown if we die while mouseDown
 if (_button != 0) exitWith {};
 
