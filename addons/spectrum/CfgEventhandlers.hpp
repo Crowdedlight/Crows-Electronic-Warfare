@@ -23,7 +23,7 @@ class Extended_PreStart_EventHandlers {
 class Extended_InitPost_Eventhandlers {
 
 	// CTRACK - init function for ACE 
-	class crowsew_ctrack_effect_3km {
+	class crowsew_ctrack_effect {
 	 	init = QUOTE(_this call FUNC(ctrackInit));
 	};
 };

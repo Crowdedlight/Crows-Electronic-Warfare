@@ -5,11 +5,15 @@ class CfgPatches {
         name = COMPONENT_NAME;
         units[] = {
             "crowsew_ctrack_effect",
-            "crowsew_ctrack_effect_3km"
+            "crowsew_ctrack_effect_3km",
+            "crowsew_ctrack_effect_6km",
+            "crowsew_ctrack_effect_9km"
         };
         weapons[] = {
             "crowsew_tfar_icom", 
             "crowsew_ctrack",
+            "crowsew_ctrack_6km",
+            "crowsew_ctrack_9km",
             "crowsew_cmotion"
         };
         requiredVersion = REQUIRED_VERSION;

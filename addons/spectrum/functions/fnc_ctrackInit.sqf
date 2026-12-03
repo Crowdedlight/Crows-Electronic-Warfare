@@ -11,6 +11,9 @@ params [["_unit", objNull]];
 
 if (!local _unit) exitWith {};
 
+// only the range variants (3km/6km/9km) define a range, the base class has none
+if (getNumber (configOf _unit >> "range") <= 0) exitWith {};
+
 // if attached to man, we hide the model as it sits stupidly on the shoulder
 [
 	{
@@ -27,12 +30,14 @@ if (!local _unit) exitWith {};
 // handle reattach, if variables are not 0, we are having a reattach and skip
 private _attachedToObj = attachedTo _unit;
 private _savedFreq = _attachedToObj getVariable[QGVAR(ctrack_attached_frequency), 0];
-private _savedRange = _attachedToObj getVariable[QGVAR(ctrack_attached_range), 0];
 
 // if we are readding because we left vehicle, then exit without showing gui and applying the saved settings
 if (_savedFreq != 0) exitWith{
 	// set new beacon again 
-	[QGVAR(addBeacon), [_unit, _savedFreq, _savedRange, "ctrack"]] call CBA_fnc_serverEvent;
+	// the range is the one of this device, the saved one can be from a device with another range
+	private _range = getNumber (configOf _unit >> "range");
+	_attachedToObj setVariable[QGVAR(ctrack_attached_range), _range];
+	[QGVAR(addBeacon), [_unit, _savedFreq, _range, "ctrack"]] call CBA_fnc_serverEvent;
 };
 
 // open gui to select frequency
