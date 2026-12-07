@@ -36,6 +36,16 @@
             <French>C-TRACK (3km)</French>
             <Chinesesimp>C-TRACK (3km)</Chinesesimp>
         </Key>
+        <Key ID="STR_CROWSEW_Spectrum_ctrack_name_6km">
+            <English>C-TRACK (6km)</English>
+            <French>C-TRACK (6km)</French>
+            <Chinesesimp>C-TRACK (6km)</Chinesesimp>
+        </Key>
+        <Key ID="STR_CROWSEW_Spectrum_ctrack_name_9km">
+            <English>C-TRACK (9km)</English>
+            <French>C-TRACK (9km)</French>
+            <Chinesesimp>C-TRACK (9km)</Chinesesimp>
+        </Key>
         <Key ID="STR_CROWSEW_Spectrum_ctrack_no_ace_attach_self">
             <English>&lt;t color='#7fd7f5'&gt;Attach Ctrack to self</English>
             <Chinesesimp>&lt;t color='#7fd7f5'&gt;将 Ctrack 附着在自身上</Chinesesimp>

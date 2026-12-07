@@ -82,7 +82,15 @@
 		ACE_Attachable = "crowsew_ctrack_effect_3km";
 		ace_attach_orientation[] = {0,180}; // roll, yaw
 	};
-	// TODO when first iteration works, make a few versions that has different ranges. Just reuse the 3D model. Something like 0.5km, 2k, 5k ?
+	// same device with a longer range
+	class crowsew_ctrack_6km: crowsew_ctrack {
+		displayName = "$STR_CROWSEW_Spectrum_ctrack_name_6km";
+		ACE_Attachable = "crowsew_ctrack_effect_6km";
+	};
+	class crowsew_ctrack_9km: crowsew_ctrack {
+		displayName = "$STR_CROWSEW_Spectrum_ctrack_name_9km";
+		ACE_Attachable = "crowsew_ctrack_effect_9km";
+	};
 
 	// C-MOTION
 	class crowsew_cmotion: CBA_MiscItem {
